@@ -1,6 +1,12 @@
 # Lock the Character, Lock the Look
 
-[![make.fun · u-jackxyz72-lock-the-character-lock-the-look-5384e976](https://make.fun/badge/u-jackxyz72-lock-the-character-lock-the-look-5384e976.svg)](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-lock-the-character-lock-the-look-5384e976)
+[![make.fun](https://make.fun/badge/u-jackxyz72-lock-the-character-lock-the-look-5384e976.svg)](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-lock-the-character-lock-the-look-5384e976)
+[![rank](https://make.fun/badge/u-jackxyz72-lock-the-character-lock-the-look-5384e976/khaliefk/u-jackxyz72-lock-the-character-lock-the-look-5384e976/rank.svg)](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-lock-the-character-lock-the-look-5384e976)
+[![reward](https://make.fun/badge/u-jackxyz72-lock-the-character-lock-the-look-5384e976/khaliefk/u-jackxyz72-lock-the-character-lock-the-look-5384e976/reward.svg)](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-lock-the-character-lock-the-look-5384e976)
+
+Entry for the [make.fun bounty](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976): Lock the Character, Lock the Look.
+
+## Description
 
 A program that writes one reusable AI video formula (999 characters) for a
 short animated story. The formula builds a reference sheet for an original
@@ -13,8 +19,6 @@ three takes per shot and only on-model takes kept. Dialogue is recorded
 first from one locked voice profile so lip-sync, room tone, music level and
 action-cued effects stay steady, and the finish rejects drift before
 denoise, deflicker, frame interpolation, upscale and export.
-
-Entry for the [make.fun bounty](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976).
 
 ## How it works
 
