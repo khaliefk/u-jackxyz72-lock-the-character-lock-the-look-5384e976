@@ -1,27 +1,31 @@
-"""Write the locked-character AI video formula to /output/entry.txt."""
+"""Emit the locked-character video formula as the graded entry text."""
 
-from pathlib import Path
+import os
 
-ENTRY = """LOCK PIP: reusable 45s
-1 ANCHOR verbatim:Original Pip,8,3-heads,round tan face,amber eyes,teal bob,red star clip L,mustard hoodie,navy shorts,white shoes,satchel;#0E7C7B/#F2B705.Sheet front/¾/side/back+6 expr.+walk/run/sit;master=hero+face crop.
-2 PROMPT(3-5s):'[anchor],[1 action],[WS/MS/CU,lens,move],[set],warm key,flat2D storybook,clean outline.'NEG:'new face/hair/outfit,bad hands,morph,text,logo,flicker.'
-3 LOCK:Same model/version,seed47291+shot#,char-ref.80,LoRA/adapter.70 if any;feed master+prev end.Freeze wardrobe/props/set+dir/prop-hand;match-action cuts.
-4 VOICE FIRST:1 locked TTS/clone profile+seed(bright child,+2st,145wpm,same EQ);render all pre-animation,≤12w/shot,.3s pause;lip-sync final WAV.Music-18dB,steady room tone,SFX on steps/hits/doors.
-5 QC:Fail=face/hair/clip/outfit/hands/color drift→ref.90,motion↓,simpler pose.Flicker:deflicker/denoise.Interpolate24fps post-lock,upscale2x last;export1920x1080 H264,AAC48k,-14LUFS.
-FIX:voice→reuse profile/WAV;bg→reuse plate+seed."""
+FORMULA = """45s total,3-5s/shot.
+1 SHEET anchor verbatim every prompt:Mio,7,round tan face,amber eyes,teal bob,red star clip left,yellow hoodie,teal shorts,white shoes,red satchel;#0E7C7B/#F2B705,3-heads.Front/3-4/side/back,expressions,walk/run/sit;face=master.
+2 PROMPT:[anchor],[action/emotion],[wide/med/close,camera move],[set],warm light,flat 2D storybook.Negative:new face/hair/outfit,extra fingers,morphing.
+3 LOCK:same model/version,seed47291+shot,char-ref.8,LoRA/adapter.7 if any;master+prev end frame.Freeze outfit,clip side,prop hand,set,screen direction;match-action cuts;3 takes,on-model only.
+4 SOUND:1 voice profile+seed(bright child,pitch+2 semitones,145wpm,same EQ/reverb);lines first,12 words/shot,.3s pause;lip-sync WAV;room tone,music-18dB,SFX steps/doors/hits.
+5 QC:reject face/hair/clip/outfit/hand/color drift:ref.9,less motion,simple pose.Denoise/deflicker,interpolation 24fps,upscale2x last;1920x1080 H.264,AAC48kHz,-14LUFS.
+FIX:reuse voice WAV,background plate+seed;lips shift 1 frame."""
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
-    try:
-        out = Path("/output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(ENTRY, encoding="utf-8")
-    except OSError:
-        out = Path("output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(ENTRY, encoding="utf-8")
+def write_entry() -> None:
+    if not 1 <= len(FORMULA) <= 1000:
+        raise ValueError(f"entry length {len(FORMULA)} outside 1..1000 gate")
+    for folder in ("/output", "output"):
+        try:
+            os.makedirs(folder, exist_ok=True)
+            path = os.path.join(folder, "entry.txt")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(FORMULA)
+            os.chmod(path, 0o644)
+            return
+        except OSError:
+            continue
+    raise OSError("could not write entry.txt to /output or ./output")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
